@@ -38,8 +38,16 @@ function attachHooksOnTransport(transportName, hooks = {}){
 	}
 }
 
+const logFunction = (level, message, extra = {}) =>{
+	logger.log({
+		level,
+		message,
+		...extra
+	});
+}
 
 module.exports = {
 	initLogger,
-	attachHooksOnTransport
+	attachHooksOnTransport,
+	logFunction
 }

@@ -30,6 +30,10 @@ const FileRotationTransport = (CONFIG) =>{
 			const fileName = path.join(info.dir, timestamp);
 			const finalPath = fileName + '.log' + info.ext;
 			fs.renameSync(oldFilename, finalPath);
+			transport.emit('post-archive',{
+				originalPath: oldFilename,
+				archivedPath: finalPath
+			})
 		} catch (e) {
 			// logger object avoided o prevent recursive logging
 			console.error('Error during log file archiving:', e);

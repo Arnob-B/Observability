@@ -1,7 +1,6 @@
 const {initOtel} = require("./otel");
 const {initLogger} = require("./logger");
-const { LoggerFactory } = require("./wrappers");
-class Observability {The
+class Observability {
 	constructor() {
 		if (Observability.instance) {
 			console.warn("Observability instance already exists. Returning existing instance.");
@@ -20,13 +19,6 @@ class Observability {The
 		this.logger = initLogger(config.LOG);
 
 		this.initialized = true;
-	}
-	getLogger(loggerName){
-		if (!this.initialized) {
-			console.warn("Observability not initialized. Call init() first.");
-			return null;
-		}
-		return LoggerFactory(loggerName, this.logger);
 	}
 }
 

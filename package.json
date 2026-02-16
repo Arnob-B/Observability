@@ -1,6 +1,6 @@
 {
-  "name": "observibility",
-  "version": "1.0.0",
+  "name": "@arnob-b/observability",
+  "version": "1.0.3",
   "description": "observability for nodejs application using winston and opentelemetry",
   "keywords": ["observability", "nodejs", "winston", "opentelemetry", "electron", "desktop application"],
   "license": "MIT",
@@ -10,15 +10,15 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "peerDependencies": {
-    "@opentelemetry/api": "^1.9.0",
+	"dependencies": {
     "@opentelemetry/instrumentation-undici": "^0.21.0",
     "@opentelemetry/sdk-node": "^0.212.0",
-    "winston": "^3.19.0",
-    "winston-daily-rotate-file": "^5.0.0"
-  },
-  "devDependencies": {
     "@opentelemetry/instrumentation-express": "^0.59.0",
-    "@opentelemetry/instrumentation-http": "^0.212.0"
+    "@opentelemetry/instrumentation-http": "^0.212.0",
+    "winston-daily-rotate-file": "^5.0.0"
+	},
+  "peerDependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "winston": "^3.19.0"
   }
 }
